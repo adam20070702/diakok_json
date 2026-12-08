@@ -46,6 +46,11 @@ namespace json1
         public string keresztnév { get; set; }
         public string vezetéknév { get; set; }
 
+        public override string ToString()
+        {
+            return vezetéknév + " " + keresztnév;
+        }
+
         public Nev(string keresztnév, string vezetéknév)
         {
             this.keresztnév = keresztnév;
@@ -66,6 +71,7 @@ namespace json1
             string jsonfile = File.ReadAllText("diakok.json");
             //MessageBox.Show(jsonfile);
             List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+            dataGrid.ItemsSource = diakok;
         }
     }
 }
