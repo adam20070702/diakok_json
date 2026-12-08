@@ -60,7 +60,8 @@ namespace json1
         List<Diak> diakok = new List<Diak>();
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
-            string jsonfile = File.ReadAllText("diakok.json");
+            //ha nem így adom meg akkor a debug mappában lévőt olvassa be
+            string jsonfile = File.ReadAllText("C:\\Users\\bartaadi\\Desktop\\json1\\json1\\diakok.json");
             diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
             dataGrid.ItemsSource = diakok;
         }
@@ -101,6 +102,44 @@ namespace json1
                 diakok.Remove((Diak)dataGrid.SelectedItem);
                 dataGrid.Items.Refresh();
                 jsonkiiras();
+            }
+        }
+
+        private void modositas(object sender, RoutedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                try
+                {
+                    Diak d = (Diak)dataGrid.SelectedItem;
+                    d.név.vezetéknév = vezeteknev.Text;
+                    d.név.keresztnév = keresztnev.Text;
+                    d.telefonszám = telefonszam.Text;
+                    d.emailcím = emailcim.Text;
+                    d.zsebpénz = int.Parse(zsebpenz.Text);
+                    d.telefonTípus = telefontipus.Text;
+
+                    dataGrid.Items.Refresh();
+                    jsonkiiras();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+            }
+        }
+
+        private void betoltes(object sender, SelectionChangedEventArgs e)
+        {
+            if (dataGrid.SelectedItem is Diak)
+            {
+                Diak d = (Diak)dataGrid.SelectedItem;
+                vezeteknev.Text = d.név.vezetéknév;
+                keresztnev.Text = d.név.keresztnév;
+                telefonszam.Text = d.telefonszám;
+                emailcim.Text = d.emailcím;
+                zsebpenz.Text = d.zsebpénz.ToString();
+                telefontipus.Text = d.telefonTípus;
             }
         }
     }
