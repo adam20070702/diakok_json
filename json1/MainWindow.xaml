@@ -5,11 +5,17 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:json1"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Diákok" Height="450" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
+        <StackPanel Grid.Column="0">
+            <Button Content="JSON file feldolgozása" Margin="10"/>
+        </StackPanel>
+        <DataGrid Grid.Column="1">
+            
+        </DataGrid>
     </Grid>
 </Window>
