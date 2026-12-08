@@ -14,23 +14,14 @@ using System.Windows.Shapes;
 
 namespace json1
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public class Diak
     {
-        //        {
-        //    "név": { "keresztnév": "Anna", "vezetéknév": "Nagy" },
-        //    "telefonszám": "+36301234567",
-        //    "emailcím": "anna.nagy@example.com",
-        //    "zsebpénz": 5000,
-        //    "telefonTípus": "android"
-        //},
         public Nev név { get; set; }
         public string telefonszám { get; set; }
         public string emailcím { get; set; }
         public int zsebpénz { get; set; }
         public string telefonTípus { get; set; }
+        public Diak() { }
         public Diak(Nev név, string telefonszám, string emailcím, int zsebpénz, string telefonTípus)
         {
             this.név = név;
@@ -51,6 +42,7 @@ namespace json1
             return vezetéknév + " " + keresztnév;
         }
 
+        public Nev() { }
         public Nev(string keresztnév, string vezetéknév)
         {
             this.keresztnév = keresztnév;
@@ -58,20 +50,35 @@ namespace json1
         }
     }
 
-
     public partial class MainWindow : Window
     {
         public MainWindow()
         {
             InitializeComponent();
         }
-
+        List<Diak> diakok = new List<Diak>();
         private void feldolgozas(object sender, RoutedEventArgs e)
         {
             string jsonfile = File.ReadAllText("diakok.json");
-            //MessageBox.Show(jsonfile);
-            List<Diak> diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
+            diakok = JsonSerializer.Deserialize<List<Diak>>(jsonfile);
             dataGrid.ItemsSource = diakok;
+        }
+
+        private void hozzaadas(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Nev nev = new Nev(keresztnev.Text, vezeteknev.Text);
+                Diak ujdiak = new Diak(nev, telefonszam.Text, emailcim.Text, int.Parse(zsebpenz.Text), telefontipus.Text);
+                diakok.Add(ujdiak);
+                dataGrid.Items.Refresh();
+                string fajlba = JsonSerializer.Serialize<List<Diak>>(diakok);
+                File.WriteAllText("diakok.json", fajlba);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Hiba", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }
